@@ -23,26 +23,16 @@ jobs:
 
       - name: Download and extract BepInEx
         run: |
-          wget -O BepInEx_x64.zip https://builds.bepinex.dev/projects/bepinex_be/785/BepInEx-Unity.IL2CPP-win-x64-6.0.0-be.785%2B6abdba4.zip
-          unzip BepInEx_x64.zip -d BepInEx_x64
-          wget -O BepInEx_x86.zip https://builds.bepinex.dev/projects/bepinex_be/785/BepInEx-Unity.IL2CPP-win-x86-6.0.0-be.785%2B6abdba4.zip
-          unzip BepInEx_x86.zip -d BepInEx_x86
+          wget -O BepInEx.zip https://builds.bepinex.dev/projects/bepinex_be/785/BepInEx-Unity.IL2CPP-win-x64-6.0.0-be.785%2B6abdba4.zip
+          unzip BepInEx.zip -d package
+          chmod -R 755 package
 
       - name: Copy AUnlocker.dll to BepInEx/plugins
         run: |
-          chmod -R 755 BepInEx_x86
-          chmod -R 755 BepInEx_x64
-          cp src/bin/Release/net6.0/AUnlocker.dll BepInEx_x86/BepInEx/plugins/
-          cp src/bin/Release/net6.0/AUnlocker.dll BepInEx_x64/BepInEx/plugins/
-
-      - name: Upload AUnlocker_Itch.zip artifact
-        uses: actions/upload-artifact@v7
-        with:
-          name: AUnlocker_Itch.zip
-          path: BepInEx_x86
+          cp src/bin/Release/net6.0/AUnlocker.dll package/BepInEx/plugins/
 
       - name: Upload AUnlocker.zip artifact
         uses: actions/upload-artifact@v7
         with:
           name: AUnlocker.zip
-          path: BepInEx_x64
+          path: package

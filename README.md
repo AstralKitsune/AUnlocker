@@ -96,7 +96,7 @@ The table below lists the most recent AUnlocker release for each Among Us versio
 
 ## 🪟 Windows
 
-- [Download](../../releases/latest) either `AUnlocker_v*.zip` or `AUnlocker_v*_Itch.zip` depending on your edition of Among Us.
+- [Download](../../releases/latest) `AUnlocker_v*.zip`.
 - Extract the contents of the zip into your Among Us folder. You can find your Among Us folder like this:
   - **Steam:** Right-click Among Us in your library → <kbd>Manage</kbd> → <kbd>Browse local files</kbd>
   - **Epic Games:** Right-click Among Us in your library → <kbd>Manage</kbd> → click the small folder icon next to <kbd>Installation</kbd>
