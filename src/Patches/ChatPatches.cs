@@ -36,16 +36,7 @@ public static class ChatController_Update
             }
         }
 
-        // [UNSAFE] No Character Limit
-        if (AUnlocker.NoCharacterLimit.Value)
-        {
-            __instance.freeChatField.textArea.characterLimit = int.MaxValue;
-        }
-
-        else if (AUnlocker.HigherCharacterLimit.Value)
-        {
-            __instance.freeChatField.textArea.characterLimit = 120;  // above 120 characters anti-cheat will kick you
-        }
+        __instance.freeChatField.textArea.characterLimit = AUnlocker.CharacterLimit.Value;
 
         if (AUnlocker.AllowSymbols.Value)
         {
@@ -105,37 +96,22 @@ public static class FreeChatInputField_UpdateCharCount
     /// <param name="__instance">The <c>FreeChatInputField</c> instance.</param>
     public static void Postfix(FreeChatInputField __instance)
     {
-        if (AUnlocker.NoCharacterLimit.Value)
-        {
-            var length = __instance.textArea.text.Length;
-            // Show new character limit below text field
-            __instance.charCountText.SetText($"{length}/{__instance.textArea.characterLimit}");
+        var length = __instance.textArea.text.Length;
+        var characterLimit = __instance.textArea.characterLimit;
+        // Show new character limit below text field
+        __instance.charCountText.SetText($"{length}/{characterLimit}");
 
-            __instance.charCountText.color = length switch
-            {
-                // Black if not close to limit (under 75%)
-                < 1610612735 => Color.black,
-                // Yellow if close to limit (under 100%)
-                < 2147483647 => new Color(1f, 1f, 0f, 1f),
-                _ => Color.red
-            };
+        var color = Color.red;
+        if (length < characterLimit * 0.75f)
+        {
+            color = Color.black; // Black if not close to limit (under 75%)
+        }
+        else if (length < characterLimit)
+        {
+            color = new Color(1f, 1f, 0f, 1f); // Yellow if close to limit (under 100%)
         }
 
-        else if (AUnlocker.HigherCharacterLimit.Value)
-        {
-            var length = __instance.textArea.text.Length;
-            // Show new character limit below text field
-            __instance.charCountText.SetText($"{length}/{__instance.textArea.characterLimit}");
-
-            __instance.charCountText.color = length switch
-            {
-                // Black if not close to limit (under 75%)
-                < 90 => Color.black,
-                // Yellow if close to limit (under 100%)
-                < 120 => new Color(1f, 1f, 0f, 1f),
-                _ => Color.red
-            };
-        }
+        __instance.charCountText.color = color;
     }
 }
 

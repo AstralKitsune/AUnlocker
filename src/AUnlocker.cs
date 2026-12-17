@@ -31,7 +31,7 @@ public partial class AUnlocker : BasePlugin
     // Chat
     public static ConfigEntry<bool> ChatKeyboardShortcuts;
     public static ConfigEntry<bool> AllowSymbols;
-    public static ConfigEntry<bool> HigherCharacterLimit;
+    public static ConfigEntry<int> CharacterLimit;
     public static ConfigEntry<bool> LowerChatCooldown;
     public static ConfigEntry<int> ChatHistoryLimit;
 
@@ -48,7 +48,6 @@ public partial class AUnlocker : BasePlugin
     public static ConfigEntry<bool> ShowTaskPanelInMeetings;
 
     // Unsafe
-    public static ConfigEntry<bool> NoCharacterLimit;
     public static ConfigEntry<bool> NoChatCooldown;
     public static ConfigEntry<bool> NoOptionsLimits;
 
@@ -69,7 +68,7 @@ public partial class AUnlocker : BasePlugin
         // Chat
         ChatKeyboardShortcuts = Config.Bind("Chat", "ChatKeyboardShortcuts", true, "Use Ctrl+C, Ctrl+V and Ctrl+X to copy, paste and cut chat messages\nUse the up and down arrow keys to scroll through your previously sent chat messages");
         AllowSymbols = Config.Bind("Chat", "AllowSymbols", true, "Be able to send symbols, URLs and Email addresses");
-        HigherCharacterLimit = Config.Bind("Chat", "HigherCharacterLimit", true, "Increase the character limit from 100 to 120");
+        CharacterLimit = Config.Bind("Chat", "CharacterLimit", 120, "The character limit: 100 is vanilla, 120 is the maximum allowed by anti-cheat");
         LowerChatCooldown = Config.Bind("Chat", "LowerChatCooldown", true, "Reduce the chat cooldown from 3s to 2.1s");
         ChatHistoryLimit = Config.Bind("Chat", "ChatHistoryLimit", 20, "The maximum amount of chat messages to keep in the chat history");
         // Cosmetics
@@ -84,7 +83,6 @@ public partial class AUnlocker : BasePlugin
         AlwaysShowLobbyTimer = Config.Bind("Other", "AlwaysShowLobbyTimer", false, "Always display the timer in the bottom left corner to indicate when the server will close the lobby (Works only as Host)");
         ShowTaskPanelInMeetings = Config.Bind("Other", "ShowTaskPanelInMeetings", false, "Show the task panel (contains a list of your tasks) during meetings");
         // Unsafe
-        NoCharacterLimit = Config.Bind("Unsafe", "NoCharacterLimit", false, "THESE ARE UNSAFE AND CAN GET YOU KICKED BY ANTI-CHEAT, USE WITH CAUTION\n\nNo character limit in chat");
         NoChatCooldown = Config.Bind("Unsafe", "NoChatCooldown", false, "No 3s cooldown between chat messages");
         NoOptionsLimits = Config.Bind("Unsafe", "NoOptionsLimits", false, "No limits on game host options (e.g. amount of impostors)");
 

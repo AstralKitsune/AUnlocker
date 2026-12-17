@@ -37,7 +37,7 @@
   - Use `Ctrl + C`, `Ctrl + V` and `Ctrl + X` to copy, paste and cut chat messages
   - Scroll through your previously sent chat messages using the Up and Down arrow keys
   - Be able to send symbols, URLs and Email addresses
-  - Increase the character limit from 100 to 120
+  - Modify the character limit (120 characters by default)
   - Reduce the chat cooldown from 3s to 2.1s
   - Modify the maximum amount of chat messages to keep in the chat history
 - ✨ Other
@@ -49,7 +49,6 @@
   - Always display the timer in the bottom left corner to indicate when the server will close the lobby (Works only as Host)
   - Show the task panel (contains a list of your tasks) during meetings
 - 💣 Unsafe
-  - No character limit in chat
   - No 3s cooldown between chat messages
   - No limits on game host options (e.g. amount of impostors)
 

@@ -9,6 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- Merge `NoCharacterLimit` and `HigherCharacterLimit` into a single `CharacterLimit` config option
 - Remove the itch-specific zip file from releases and GitHub Actions artifacts.  
   Since 19.1.0, Among Us is a 64-bit executable on itch.io, which means all platforms are now on 64-bit!
 
