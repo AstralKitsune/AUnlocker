@@ -19,8 +19,11 @@ public partial class AUnlocker : BasePlugin
     public Harmony Harmony { get; } = new(Id);
     public new static ManualLogSource Log;
 
+    private static KeybindListener KeybindListener;
+
     // General
     public static ConfigEntry<KeyCode> ReloadConfigKeybind;
+    public static ConfigEntry<KeyCode> UnloadKeybind;
     public static ConfigEntry<float> ButtonSize;
 
     // Account
@@ -60,6 +63,7 @@ public partial class AUnlocker : BasePlugin
 
         // General
         ReloadConfigKeybind = Config.Bind("General", "ReloadConfigKeybind", KeyCode.F6, "The keyboard key used to reload the configuration file");
+        UnloadKeybind = Config.Bind("General", "UnloadKeybind", KeyCode.F8, "The keyboard key used to unload AUnlocker");
         ButtonSize = Config.Bind("General", "ButtonSize", 1f, "Resize the in-game buttons (Use, Kill, Report, etc.)\nSet to 1.0 to disable scaling");
         // Account
         UnlockGuest = Config.Bind("Account", "RemoveGuestStatus", false, "Remove guest restrictions (no custom name, no free chat, no friend list)");
@@ -104,7 +108,15 @@ public partial class AUnlocker : BasePlugin
             // AnalyticsService.Instance.OptOut();
         // More Info: https://discussions.unity.com/t/iap-privacy-issue/881743
 
-        AddComponent<KeybindListener>().Plugin = this;
+        KeybindListener = AddComponent<KeybindListener>();
+        KeybindListener.Plugin = this;
+    }
+
+    public override bool Unload()
+    {
+        Harmony.UnpatchSelf();
+        Object.Destroy(KeybindListener);
+        return true;
     }
 }
 
